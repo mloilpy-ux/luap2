@@ -18,11 +18,19 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: git clone --depth 1 --branch 16-dev --recurse-submodules --shallow-submodules https://github.com/LawnchairLauncher/lawnchair.git upstream
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: false
       - name: Install SDK packages without obsolete tools package
         run: |
-          sdkmanager --list | grep -E 'platforms;android-37|build-tools;37' || true
+          sdkmanager --list --channel=3 | grep -E 'platforms;android-37|build-tools;37' || true
           sdkmanager --channel=3 'platform-tools' 'platforms;android-37.2' 'build-tools;37.0.0'
-      - run: python3 apply_nyx.py upstream
+      - name: Apply and validate Nyx patch
+        run: |
+          python3 -m py_compile apply_nyx.py
+          python3 apply_nyx.py upstream
+          git -C upstream diff --check
       - working-directory: upstream
         run: |
           chmod +x gradlew
@@ -39,3 +47,4 @@ jobs:
         with:
           name: Nyx-Den-Launcher3
           path: dist/
+          if-no-files-found: error

@@ -8,6 +8,7 @@ def write(path,s):
 patch('build.gradle',"applicationId 'app.lawnchair'","applicationId 'app.nyxden.launcher'")
 patch('build.gradle','"Lawnchair (Debug)"','"Nyx Den"')
 patch('AndroidManifest-common.xml','android:icon="@drawable/ic_launcher_home"','android:icon="@drawable/nyx_mascot"')
+patch('quickstep/AndroidManifest-launcher.xml','android:icon="@drawable/ic_launcher_home"','android:icon="@drawable/nyx_mascot" tools:replace="android:icon"')
 patch('lawnchair/AndroidManifest.xml','<application>','''<application>
 <activity android:name="app.lawnchair.nyx.NyxStyle" android:exported="true" android:label="Nyx Style" android:icon="@drawable/nyx_mascot" android:theme="@android:style/Theme.Material.NoActionBar"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
 <receiver android:name="app.lawnchair.nyx.NyxClock" android:exported="false" android:label="Nyx Clock"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/nyx_clock_info"/></receiver>''')
