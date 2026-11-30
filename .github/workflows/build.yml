@@ -22,7 +22,11 @@ jobs:
         run: |
           sdkmanager --list | grep -E 'platforms;android-37|build-tools;37' || true
           sdkmanager --channel=3 'platform-tools' 'platforms;android-37.2' 'build-tools;37.0.0'
-      - run: python3 apply_nyx.py upstream
+      - name: Apply and validate Nyx patch
+        run: |
+          python3 -m py_compile apply_nyx.py
+          python3 apply_nyx.py upstream
+          git -C upstream diff --check
       - working-directory: upstream
         run: |
           chmod +x gradlew
@@ -39,3 +43,4 @@ jobs:
         with:
           name: Nyx-Den-Launcher3
           path: dist/
+          if-no-files-found: error
